@@ -3,6 +3,8 @@
 
 namespace vet
 {
+
+  // Pet Base class constructor and methods
   Pet::Pet(int id, std::string name, double weightKg):
     id_(id), name_(std::move(name)), weightKg_(weightKg) {}
 
@@ -23,4 +25,41 @@ namespace vet
   std::shared_ptr<Owner> Pet::owner() const {
     return owner_;
   }
+
+  // Dog constructor and methods
+  Dog::Dog(int id, std::string name, double weightKg, std::string breed) : Pet(id, std::move(name), weightKg), breed_(std::move(breed)) {}
+
+
+  std::string Dog::species() const {
+    return "dog";
+  }
+
+  double Dog::dosageFor(const Medication& med) const {
+    return weightKg() * med.mgPerKg;
+  }
+
+  // Cat constructor and methods
+  Cat::Cat(int id, std::string name, double weightKg, bool indoor):
+    Pet(id, std::move(name), weightKg), indoor_(indoor) {}
+
+  std::string Cat::species() const {
+    return "cat";
+  }
+
+  double Cat::dosageFor(const Medication& med) const {
+    return (weightKg() * med.mgPerKg) / 2;
+  }
+  
+  // Bird constructor and methods
+  Bird::Bird(int id, std::string name, double weightKg, std::string wingspan) : Pet(id, std::move(name), weightKg), wingspan_(std::move(wingspan)) {}
+
+  std::string Bird::species() const {
+    return "bird";
+  }
+
+  double Bird::dosageFor(const Medication& med) const {
+    return (weightKg() * med.mgPerKg) / 10;
+  }
+
+  
 } // namespace vet
