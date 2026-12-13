@@ -1,0 +1,16 @@
+# Saturday intake
+vet,Dr. Karam,any
+owner,Lina Haddad
+dog,1,Rex,24.5,Labrador
+cat,2,Mishmish,4.2,indoor
+owner,Omar Saleh
+bird,3,Kiwi,0.09,22cm
+appt,1,Dr. Karam,09:00
+appt,2,Dr. Karam,09:30
+vet,Dr. Nassar,cat
+vet,Dr. Aoun,dog
+vet,Dr. Fares,bird
+vet,Dr. Khoury,any
+vet,Dr. Matar,dog
+appt,3,Dr. Fares,10:00
+appt,2,Dr. Nassar,10:30

@@ -6,3 +6,6 @@ add_compile_options(-Wall -Wextra)
 
 add_library(vetcore STATIC src/Pet.cpp src/PetFactory.cpp src/Owner.cpp src/Clinic.cpp src/Billing.cpp)
 target_include_directories(vetcore PUBLIC include)
+
+add_executable(vetclinic src/main.cpp)
+target_link_libraries(vetclinic PRIVATE vetcore)
