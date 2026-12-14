@@ -4,6 +4,13 @@ set(CMAKE_CXX_STANDARD 17)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
 add_compile_options(-Wall -Wextra)
 
+option(VET_SANITIZE "Build with AddressSanitizer + UBSan (LeakSanitizer included)" OFF)
+
+if(VET_SANITIZE)
+  add_compile_options(-fsanitize=address,undefined -fno-omit-frame-pointer -g)
+  add_link_options(-fsanitize=address,undefined)
+endif()
+
 # library
 add_library(vetcore STATIC 
   src/Pet.cpp 
