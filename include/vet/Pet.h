@@ -15,7 +15,7 @@ namespace vet
       int id_;
       std::string name_;
       double weightKg_;
-      std::shared_ptr<Owner> owner_;
+      std::weak_ptr<Owner> owner_;
 
     public:
       Pet(int id, std::string name, double weightKg);
@@ -35,7 +35,7 @@ namespace vet
 
       virtual std::string species() const;
       virtual double dosageFor(const Medication& med) const;
-      void setOwner(std::shared_ptr<Owner> owner);
+      void setOwner(std::weak_ptr<Owner> owner);
       std::shared_ptr<Owner> owner() const;
   };
 

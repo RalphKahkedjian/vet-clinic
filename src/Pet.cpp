@@ -18,12 +18,12 @@ namespace vet
     return weightKg_ * med.mgPerKg;
   }
 
-  void Pet::setOwner(std::shared_ptr<Owner> owner) {
+  void Pet::setOwner(std::weak_ptr<Owner> owner) {
     owner_ = std::move(owner);
   }
 
   std::shared_ptr<Owner> Pet::owner() const {
-    return owner_;
+      return owner_.lock();
   }
 
   // Dog constructor and methods
