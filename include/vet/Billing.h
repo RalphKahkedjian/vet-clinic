@@ -10,7 +10,7 @@ namespace vet
     public:
       Billing() = delete;
       static constexpr double kConsultFee = 35.0;
-      static double medicationCost(Pet pet, const Medication& med);
+      static double medicationCost(const Pet& pet, const Medication& med);
       static double visitTotal(const Pet& pet, const Medication& med);
   };
 

@@ -2,7 +2,7 @@
 
 namespace vet
 {
-  double Billing::medicationCost(Pet pet, const Medication& med)
+  double Billing::medicationCost(const Pet& pet, const Medication& med)
   {
     return pet.dosageFor(med) * med.pricePerMg;
   }
