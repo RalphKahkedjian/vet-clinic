@@ -37,7 +37,7 @@ pipeline {
             }
             post {
                 always {
-                    junit allowEmptyResults: true, testResults: 'build/**/reports/*.xml'
+                    junit testResults: 'build/release/test-results/*.xml'
                 }
             }
         }

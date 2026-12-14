@@ -28,6 +28,7 @@ int main(int argc, char** argv) {
 
     while (std::getline(in, line)) {
         ++lineNo;
+        if (!line.empty() && line.back() == '\r') line.pop_back();
         if (line.empty() || line[0] == '#') continue;
 
         const std::string kind = line.substr(0, line.find(','));
