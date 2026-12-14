@@ -18,7 +18,7 @@ namespace vet
     private:
       std::vector<std::shared_ptr<Owner>> owners_;
       std::vector<std::shared_ptr<Pet>> pets_;
-      std::vector<Vet> vets_;
+      std::vector<std::unique_ptr<Vet>> vets_;
       std::vector<std::unique_ptr<Appointment>> appointments_;
       std::vector<AppointmentListener*> listeners_;
       int nextAppointmentId_ = 1;

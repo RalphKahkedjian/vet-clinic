@@ -37,8 +37,8 @@ namespace vet
 
   const Vet& Clinic::hireVet(std::string name, std::string speciality)
   {
-    vets_.emplace_back(std::move(name), std::move(speciality));
-    return vets_.back();
+    vets_.push_back(std::make_unique<Vet>(std::move(name), std::move(speciality)));
+    return *vets_.back();
   }
 
   const Appointment& Clinic::schedule(int petId, const std::string& vetName, std::string slot)
@@ -92,8 +92,8 @@ namespace vet
   const Vet* Clinic::findVet(const std::string& name) const
   {
     for (const auto& v: vets_) {
-      if (v.name() == name) {
-        return &v;
+      if (v->name() == name) {
+        return v.get();
       }
     }
 
