@@ -19,7 +19,7 @@ namespace vet
 
     public:
       Pet(int id, std::string name, double weightKg);
-      ~Pet();
+      virtual ~Pet();
 
       int id() const {
         return id_;

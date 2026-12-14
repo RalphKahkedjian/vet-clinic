@@ -32,7 +32,7 @@ pipeline {
         stage('Unit Tests') {
             steps {
                 dir('build/release') {
-                    sh 'ctest --output-on-failure --output-junit test-results/junit.xml'
+                    sh 'ctest --output-on-failure'
                 }
             }
             post {
