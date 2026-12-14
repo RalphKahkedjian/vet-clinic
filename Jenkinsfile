@@ -32,7 +32,7 @@ pipeline {
         stage('Unit Tests') {
             steps {
                 dir('build/release') {
-                    sh 'ctest --output-on-failure'
+                    sh 'ctest --output-on-failure --output-junit test-results/junit.xml'
                 }
             }
             post {
@@ -49,7 +49,7 @@ pipeline {
                     cmake --build build/asan --parallel
                 '''
                 dir('build/asan') {
-                    sh 'ctest --output-on-failure || echo "sanitizer findings logged, see console"'
+                    sh 'ctest --output-on-failure'
                 }
             }
         }
